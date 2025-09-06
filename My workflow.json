@@ -1,0 +1,297 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "filters": {}
+      },
+      "type": "n8n-nodes-base.gmailTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        0,
+        0
+      ],
+      "id": "e495d1b3-5b28-4b45-8203-e0c55297ce90",
+      "name": "Gmail Trigger"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "1b9be69c-663a-4186-a46c-f93c1fed66ca",
+              "leftValue": "={{$json[\"subject\"]}}\n",
+              "rightValue": "urgent",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        256,
+        48
+      ],
+      "id": "5c06327c-02ec-4764-948d-ee7a9f5fd2b7",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{$json[\"id\"]}}\n",
+        "labelIds": "={{ [\"IMPORTANT\"] }}"
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        464,
+        -48
+      ],
+      "id": "e093a327-0f3e-43d0-8635-2e8815688115",
+      "name": "Add label to message",
+      "webhookId": "a2926d28-b23f-498d-8c88-9a4067b7edab",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "highL9btrYwTJLfO",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "inputText": "={{$json[\"snippet\"]}}\n",
+        "categories": {
+          "categories": [
+            {
+              "category": "Sponsorship",
+              "description": "Related to sponsorship opportunities"
+            },
+            {
+              "category": "Hiring",
+              "description": "Related to job or recruitment"
+            },
+            {
+              "category": "Newsletter",
+              "description": "Marketing newsletters, subscriptions"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1.1,
+      "position": [
+        464,
+        144
+      ],
+      "id": "92d255de-6001-4910-b083-c90bd7813791",
+      "name": "Email Classifier"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        464,
+        352
+      ],
+      "id": "d26774db-6a63-4978-b887-0e613e7289de",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "DadFQldDVDHAc7pN",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $json[\"id\"]}}",
+        "labelIds": [
+          "Label_1"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        864,
+        16
+      ],
+      "id": "a4844a39-fa76-482c-a9ab-2cff81f528e5",
+      "name": "Hiring",
+      "webhookId": "fd6adff9-45c7-4865-baea-ff2de22560b8",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "highL9btrYwTJLfO",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $json[\"id\"]}}",
+        "labelIds": [
+          "Label_1582490349452905390"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        912,
+        256
+      ],
+      "id": "855c92bf-645f-4f95-bc95-4c67adf272cf",
+      "name": "Newsletters",
+      "webhookId": "861a2cc1-65ff-4ac2-a90d-af1c0bb34f53",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "highL9btrYwTJLfO",
+          "name": "Gmail account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ $json[\"id\"] }}",
+        "labelIds": [
+          "Label_93009005528585532"
+        ]
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        848,
+        -160
+      ],
+      "id": "00ad31d6-f56c-45df-afe2-499f9c6a36c7",
+      "name": "Sponsorship",
+      "webhookId": "1278f154-eccf-45e6-a9ae-a65f0db2af62",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "highL9btrYwTJLfO",
+          "name": "Gmail account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Gmail Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Add label to message",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Email Classifier",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Email Classifier",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Email Classifier": {
+      "main": [
+        [
+          {
+            "node": "Sponsorship",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Hiring",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Newsletters",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Hiring": {
+      "main": [
+        []
+      ]
+    },
+    "Newsletters": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "00dd1fd7-dea2-4928-9141-db13c8d4f28c",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "5c36e8da3ea8e84afbbed09d7bd11c17842678298585cc5806f9a5b51749a597"
+  },
+  "id": "Yth872IKnIEL4hIx",
+  "tags": []
+}
